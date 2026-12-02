@@ -1,0 +1,10 @@
+{
+  "name": "胸部X線 Monte Carlo",
+  "short_name": "X線 MC",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "lang": "ja"
+}
