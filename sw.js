@@ -1,0 +1,5 @@
+const PREFIX="xray-mc-";const CACHE=PREFIX+"v1";
+const home=new URL("./index.html",self.registration.scope).href;
+self.addEventListener("install",e=>{e.waitUntil((async()=>{let r=await fetch(home,{cache:"reload"});if(!r.ok)throw Error("install");await (await caches.open(CACHE)).put(home,r);await self.skipWaiting();})());});
+self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||e.request.mode!=="navigate"||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{try{let r=await fetch(e.request,{cache:"no-store"});if(r.ok){let c=await caches.open(CACHE);await c.put(home,r.clone());}return r;}catch(err){let r=await caches.match(home,{cacheName:CACHE});if(r)return r;throw err;}})());});
