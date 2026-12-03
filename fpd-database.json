@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "date": "2026-12-03",
   "scope": "Initial public-source inventory; SR5 compatibility is not proof of GLIDE compatibility. Null means not verified. No simulation defaults inferred.",
   "sources": {
@@ -11,7 +11,14 @@
     "canon": "https://mcu.canon/downloads_canon_com/cmcu/pdfs/CXDI-710CW_810CW_410CW_Brochure_DRB-038_RevA.1.pdf",
     "canonJP": "https://jp.medical.canon/products/xray/cxdi/digital-radiography/",
     "curves": "https://www.arcoma.se/wp-content/uploads/Announcement-for-DQE_MTF.pdf",
-    "fuji": "https://accessgudid.nlm.nih.gov/devices/search?filters%5BDevice+Class%5D%5B%5D=2&filters%5BFDA+Product+Code+Name%5D%5B%5D=Solid+State+X-Ray+Imager+%28Flat+Panel%2FDigital+Imager%29&letter=D&option=GMDN+Term+Name&page=15&page_size=30&query=gs1"
+    "fuji": "https://accessgudid.nlm.nih.gov/devices/search?filters%5BDevice+Class%5D%5B%5D=2&filters%5BFDA+Product+Code+Name%5D%5B%5D=Solid+State+X-Ray+Imager+%28Flat+Panel%2FDigital+Imager%29&letter=D&option=GMDN+Term+Name&page=15&page_size=30&query=gs1",
+    "rivetti2013": "https://pubmed.ncbi.nlm.nih.gov/24089904/",
+    "samei2003": "https://pubmed.ncbi.nlm.nih.gov/12722813/",
+    "rivettiOld": "https://pubmed.ncbi.nlm.nih.gov/12906189/",
+    "lowDose": "https://www.jstage.jst.go.jp/article/jjrt/68/8/68_2012_JSRT_68.8.961/_article/-char/en",
+    "hand2021": "https://doi.org/10.1093/rpd/ncab067",
+    "canonIFU": "https://global.canon/en/ifu/medcom/dradiography/pdf-cxdi-710cw810cw410cw/3rd-edi/bt8-2308-000f101003.pdf",
+    "aeroLegacy": "https://www.manualzz.com/doc/63032493/konica-minolta-aerodr-1417hq--1012hq--1717hq--interface-u..."
   },
   "curves": {
     "canon2019": {
@@ -332,7 +339,8 @@
       "source": [
         "canon",
         "shimCanon",
-        "curves"
+        "curves",
+        "canonIFU"
       ],
       "shimadzuCompatibility": "SR5 official",
       "conversion": "indirect",
@@ -353,7 +361,21 @@
       "mtf": null,
       "dqe": null,
       "nps": null,
-      "curveRef": "canon2019"
+      "curveRef": "canon2019",
+      "additionalManufacturerMeasurements": {
+        "source": "canonIFU",
+        "mtf": {
+          "frequency": 2,
+          "value": 0.35,
+          "beamQuality": "RQA5"
+        },
+        "dqe": {
+          "frequency": 0,
+          "value": 0.6,
+          "airKermaUGy": 4
+        },
+        "relativeUncertaintyUpper": 0.1
+      }
     },
     {
       "maker": "Canon",
@@ -361,7 +383,8 @@
       "source": [
         "canon",
         "shimCanon",
-        "curves"
+        "curves",
+        "canonIFU"
       ],
       "shimadzuCompatibility": "SR5 official",
       "conversion": "indirect",
@@ -382,7 +405,21 @@
       "mtf": null,
       "dqe": null,
       "nps": null,
-      "curveRef": "canon2019"
+      "curveRef": "canon2019",
+      "additionalManufacturerMeasurements": {
+        "source": "canonIFU",
+        "mtf": {
+          "frequency": 2,
+          "value": 0.35,
+          "beamQuality": "RQA5"
+        },
+        "dqe": {
+          "frequency": 0,
+          "value": 0.6,
+          "airKermaUGy": 4
+        },
+        "relativeUncertaintyUpper": 0.1
+      }
     },
     {
       "maker": "Canon",
@@ -390,7 +427,8 @@
       "source": [
         "canon",
         "shimCanon",
-        "curves"
+        "curves",
+        "canonIFU"
       ],
       "shimadzuCompatibility": "SR5 official",
       "conversion": "indirect",
@@ -411,7 +449,21 @@
       "mtf": null,
       "dqe": null,
       "nps": null,
-      "curveRef": "canon2019"
+      "curveRef": "canon2019",
+      "additionalManufacturerMeasurements": {
+        "source": "canonIFU",
+        "mtf": {
+          "frequency": 2,
+          "value": 0.35,
+          "beamQuality": "RQA5"
+        },
+        "dqe": {
+          "frequency": 0,
+          "value": 0.6,
+          "airKermaUGy": 4
+        },
+        "relativeUncertaintyUpper": 0.1
+      }
     },
     {
       "maker": "Canon",
@@ -639,6 +691,404 @@
       "dqe": null,
       "nps": null,
       "alias": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR 1417HQ",
+      "source": [
+        "aeroLegacy"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        175
+      ],
+      "matrix": [
+        1994,
+        2430
+      ],
+      "activeAreaMm": [
+        348.95,
+        425.25
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "sourceQuality": "manufacturer manual mirrored by third party"
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR 1417S",
+      "source": [
+        "aeroLegacy"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        175
+      ],
+      "matrix": [
+        1994,
+        2430
+      ],
+      "activeAreaMm": [
+        348.95,
+        425.25
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "sourceQuality": "manufacturer manual mirrored by third party"
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR 1717HQ",
+      "source": [
+        "aeroLegacy"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        175
+      ],
+      "matrix": [
+        2428,
+        2428
+      ],
+      "activeAreaMm": [
+        424.9,
+        424.9
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "sourceQuality": "manufacturer manual mirrored by third party"
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR 1012HQ",
+      "source": [
+        "aeroLegacy"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        175
+      ],
+      "matrix": [
+        1404,
+        1696
+      ],
+      "activeAreaMm": [
+        245.7,
+        296.79999999999995
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "sourceQuality": "manufacturer manual mirrored by third party"
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR II 1417HQ",
+      "source": [
+        "aeroLegacy"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        175
+      ],
+      "matrix": [
+        1994,
+        2430
+      ],
+      "activeAreaMm": [
+        348.95,
+        425.25
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "sourceQuality": "manufacturer manual mirrored by third party"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-70C",
+      "source": [
+        "hand2021"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        125
+      ],
+      "matrix": [
+        2800,
+        3408
+      ],
+      "activeAreaMm": null,
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0
+        ],
+        "lowerBound": [
+          0.6
+        ],
+        "conditions": null
+      },
+      "nps": null
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-80C",
+      "source": [
+        "hand2021"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        125
+      ],
+      "matrix": [
+        3360,
+        3360
+      ],
+      "activeAreaMm": null,
+      "adcBits": 14,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0
+        ],
+        "lowerBound": [
+          0.6
+        ],
+        "conditions": null
+      },
+      "nps": null
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "FDR D-evo plus C35s",
+      "source": [
+        "hand2021"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        160
+      ],
+      "matrix": [
+        2880,
+        2304
+      ],
+      "activeAreaMm": null,
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0,
+          2
+        ],
+        "values": [
+          0.65,
+          0.4
+        ],
+        "conditions": null
+      },
+      "nps": null
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "FDR D-EVO CsI",
+      "source": [
+        "rivetti2013"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "researchDatasetRef": 0
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "FDR D-EVO GOS",
+      "source": [
+        "rivetti2013"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "GOS",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "researchDatasetRef": 0
+    }
+  ],
+  "researchDatasets": [
+    {
+      "source": "rivetti2013",
+      "type": "peer_reviewed",
+      "model": "FDR D-EVO",
+      "variants": [
+        {
+          "scintillator": "CsI",
+          "mtf": {
+            "frequency": 3.33,
+            "value": 0.35
+          },
+          "peakDQE": [
+            0.6,
+            0.6,
+            0.58,
+            0.5
+          ]
+        },
+        {
+          "scintillator": "GOS",
+          "mtf": {
+            "frequency": 3.33,
+            "value": 0.25
+          },
+          "peakDQE": [
+            0.4,
+            0.44,
+            0.44,
+            0.35
+          ]
+        }
+      ],
+      "beamQualities": [
+        "RQA3",
+        "RQA5",
+        "RQA7",
+        "RQA9"
+      ],
+      "nps": {
+        "numeric": null,
+        "observation": "GOS noise up to twice CsI at low energy"
+      },
+      "exposure": null,
+      "notes": "Peak DQE, not DQE(0); exact MTF beam and exposure not specified in abstract."
+    },
+    {
+      "source": "samei2003",
+      "type": "peer_reviewed",
+      "beamQuality": "RQA5",
+      "frequency": [
+        0.15,
+        2.5
+      ],
+      "variants": [
+        {
+          "model": "GE Revolution XQ/i",
+          "dqeAxial": [
+            0.64,
+            0.15
+          ],
+          "dqeDiagonal": [
+            0.64,
+            0.2
+          ]
+        },
+        {
+          "model": "Hologic Direct-Ray DR-1000",
+          "dqeAxial": [
+            0.38,
+            0.2
+          ],
+          "dqeDiagonal": [
+            0.38,
+            0.2
+          ],
+          "npsObservation": "approximately frequency independent"
+        }
+      ],
+      "exposure": null
+    },
+    {
+      "source": "rivettiOld",
+      "type": "peer_reviewed",
+      "model": "three detectors, exact models not identified in abstract",
+      "layerThicknessUm": 500,
+      "kv": 70,
+      "airKermaUGy": 2.5,
+      "variants": [
+        {
+          "conversion": "direct",
+          "mtf": {
+            "frequency": 2,
+            "value": 0.8
+          },
+          "dqe": {
+            "frequency": 0.5,
+            "value": 0.35
+          },
+          "nnpsObservation": "approximately flat"
+        },
+        {
+          "conversion": "indirect",
+          "mtf": {
+            "frequency": 2,
+            "value": 0.34
+          },
+          "dqe": {
+            "frequency": 0.5,
+            "value": 0.6
+          }
+        }
+      ],
+      "notes": "Approximate values; do not assign to other models."
+    },
+    {
+      "source": "lowDose",
+      "type": "peer_reviewed",
+      "beamQualities": [
+        "RQA3",
+        "RQA5"
+      ],
+      "referenceExposureCPerKg": 2.58e-7,
+      "relativeExposureRange": [
+        0.05,
+        1
+      ],
+      "observation": "Electronic noise reduced CsI FPD DQE at low exposure; no numeric curves extracted."
     }
   ]
 }
