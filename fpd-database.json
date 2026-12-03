@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "scope": "Initial public-source inventory; SR5 compatibility is not proof of GLIDE compatibility. Null means not verified. No simulation defaults inferred.",
+  "sources": {
+    "shimCanon": "https://www.med.shimadzu.co.jp/products/rad/05-1.html",
+    "shimKM": "https://www.med.shimadzu.co.jp/products/rad/05-2.html",
+    "fine": "https://www.konicaminolta.jp/healthcare/products/dr/aerodr-fine/index.html",
+    "motion": "https://www.konicaminolta.jp/healthcare/products/dr/aerodr-finem/index.html",
+    "swift": "https://www.konicaminolta.com/media/jp-ja/newsroom/topics/2022/0920-01-01/0920-01-01-ja.pdf",
+    "canon": "https://mcu.canon/downloads_canon_com/cmcu/pdfs/CXDI-710CW_810CW_410CW_Brochure_DRB-038_RevA.1.pdf",
+    "canonJP": "https://jp.medical.canon/products/xray/cxdi/digital-radiography/",
+    "curves": "https://www.arcoma.se/wp-content/uploads/Announcement-for-DQE_MTF.pdf",
+    "fuji": "https://accessgudid.nlm.nih.gov/devices/search?filters%5BDevice+Class%5D%5B%5D=2&filters%5BFDA+Product+Code+Name%5D%5B%5D=Solid+State+X-Ray+Imager+%28Flat+Panel%2FDigital+Imager%29&letter=D&option=GMDN+Term+Name&page=15&page_size=30&query=gs1"
+  },
+  "curves": {
+    "canon2019": {
+      "source": "curves",
+      "scope": "manufacturer typical values shared across listed models, not individual measurements",
+      "frequencyCyclesPerMm": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "datasets": [
+        {
+          "standard": "IEC 62220-1-1:2015",
+          "beamQuality": "RQA5",
+          "exposureMR": 1,
+          "mtf": [
+            1,
+            0.86,
+            0.63,
+            0.48,
+            0.35,
+            0.26,
+            0.19,
+            0.14,
+            0.1
+          ],
+          "dqe": [
+            0.65,
+            0.58,
+            0.53,
+            0.48,
+            0.43,
+            0.34,
+            0.28,
+            0.2,
+            0.12
+          ]
+        },
+        {
+          "standard": "Canon proprietary",
+          "airKermaUGy": 4.3,
+          "mtf": [
+            1,
+            0.87,
+            0.67,
+            0.49,
+            0.36,
+            0.27,
+            0.2,
+            0.14,
+            0.1
+          ],
+          "dqe": [
+            0.74,
+            0.66,
+            0.58,
+            0.5,
+            0.43,
+            0.35,
+            0.27,
+            0.19,
+            0.11
+          ]
+        }
+      ]
+    }
+  },
+  "models": [
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR fine 1417HD",
+      "source": [
+        "fine"
+      ],
+      "shimadzuCompatibility": "not individually verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": [
+        3488,
+        4256
+      ],
+      "activeAreaMm": [
+        348.8,
+        425.6
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0,
+          1
+        ],
+        "values": [
+          0.72,
+          0.56
+        ],
+        "exposureMR": 1,
+        "beamQuality": null,
+        "source": "fine"
+      },
+      "nps": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR fine 1717HD",
+      "source": [
+        "fine"
+      ],
+      "shimadzuCompatibility": "not individually verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": [
+        4248,
+        4248
+      ],
+      "activeAreaMm": [
+        424.8,
+        424.8
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0,
+          1
+        ],
+        "values": [
+          0.72,
+          0.56
+        ],
+        "exposureMR": 1,
+        "beamQuality": null,
+        "source": "fine"
+      },
+      "nps": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR fine 1012HQ",
+      "source": [
+        "fine"
+      ],
+      "shimadzuCompatibility": "not individually verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": [
+        2456,
+        2968
+      ],
+      "activeAreaMm": [
+        245.6,
+        296.8
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0,
+          1
+        ],
+        "values": [
+          0.72,
+          0.56
+        ],
+        "exposureMR": 1,
+        "beamQuality": null,
+        "source": "fine"
+      },
+      "nps": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR fine motion 1417HD",
+      "source": [
+        "motion",
+        "shimKM"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": [
+        3488,
+        4256
+      ],
+      "activeAreaMm": [
+        348.8,
+        425.6
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0,
+          1
+        ],
+        "values": [
+          0.72,
+          0.56
+        ],
+        "exposureMR": 1,
+        "beamQuality": null,
+        "source": "motion"
+      },
+      "nps": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR fine motion 1717HD",
+      "source": [
+        "motion"
+      ],
+      "shimadzuCompatibility": "not individually verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": [
+        4248,
+        4248
+      ],
+      "activeAreaMm": [
+        424.8,
+        424.8
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": {
+        "frequency": [
+          0,
+          1
+        ],
+        "values": [
+          0.72,
+          0.56
+        ],
+        "exposureMR": 1,
+        "beamQuality": null,
+        "source": "motion"
+      },
+      "nps": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR swift 1417HL",
+      "source": [
+        "swift",
+        "shimKM"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null
+    },
+    {
+      "maker": "Konica Minolta",
+      "model": "AeroDR swift 1717HL",
+      "source": [
+        "swift",
+        "shimKM"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        100,
+        200
+      ],
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-710C Wireless",
+      "source": [
+        "canon",
+        "shimCanon",
+        "curves"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        125
+      ],
+      "matrix": [
+        2800,
+        3408
+      ],
+      "activeAreaMm": [
+        351,
+        427
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-810C Wireless",
+      "source": [
+        "canon",
+        "shimCanon",
+        "curves"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        125
+      ],
+      "matrix": [
+        2800,
+        2192
+      ],
+      "activeAreaMm": [
+        351,
+        275
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-410C Wireless",
+      "source": [
+        "canon",
+        "shimCanon",
+        "curves"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": [
+        125
+      ],
+      "matrix": [
+        3320,
+        3408
+      ],
+      "activeAreaMm": [
+        416,
+        427
+      ],
+      "adcBits": 16,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-701CW",
+      "source": [
+        "curves"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-801CW",
+      "source": [
+        "curves"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-401CW",
+      "source": [
+        "curves"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-401CCOMPACT",
+      "source": [
+        "curves"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-501C",
+      "source": [
+        "curves"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "curveRef": "canon2019"
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-Elite",
+      "source": [
+        "canonJP",
+        "shimCanon"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-Pro",
+      "source": [
+        "canonJP",
+        "shimCanon"
+      ],
+      "shimadzuCompatibility": "SR5 official",
+      "conversion": null,
+      "scintillator": "CsI",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null
+    },
+    {
+      "maker": "Canon",
+      "model": "CXDI-Pro Type S",
+      "source": [
+        "canonJP"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": "CsI",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "DR-ID 1811 SE",
+      "source": [
+        "fuji"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "alias": "C35i"
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "DR-ID 1812 SE",
+      "source": [
+        "fuji"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "alias": "C43i"
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "DR-ID 1814 SE",
+      "source": [
+        "fuji"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": "indirect",
+      "scintillator": "CsI",
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "alias": "C25i"
+    },
+    {
+      "maker": "FUJIFILM",
+      "model": "DR-ID 1836 SE",
+      "source": [
+        "fuji"
+      ],
+      "shimadzuCompatibility": "not verified",
+      "conversion": null,
+      "scintillator": null,
+      "pixelPitchUm": null,
+      "matrix": null,
+      "activeAreaMm": null,
+      "adcBits": null,
+      "layerThicknessUm": null,
+      "mtf": null,
+      "dqe": null,
+      "nps": null,
+      "alias": null
+    }
+  ]
+}
