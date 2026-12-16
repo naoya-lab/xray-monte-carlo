@@ -1,0 +1,7 @@
+// NIST selenium mass attenuation and energy absorption, K edge split.
+const seTable=[[10,44.14,42.21],[12.6578,23.18,21.73],[12.6578,158.9,85.99],[15,103.3,62.7],[20,48.18,33.52],[30,15.96,12.4],[40,7.184,5.796],[50,3.864,3.143],[60,2.341,1.886],[80,1.09,.8332],[100,.6278,.4426],[150,.2703,.1483]];
+function seCoeffs(e){let i=0;while(i<seTable.length-1&&e>=seTable[i+1][0])i++;let a=seTable[i],b=seTable[Math.min(i+1,seTable.length-1)],t=b[0]===a[0]?0:Math.max(0,Math.min(1,Math.log(e/a[0])/Math.log(b[0]/a[0])));return [a[1]*(b[1]/a[1])**t,a[2]*(b[2]/a[2])**t];}
+function seResponse(e,cos,thickness){let [mu,en]=seCoeffs(e),p=-Math.expm1(-mu*4.3*thickness/10000/Math.max(cos,1e-12)),w=e*en/mu;return [p*w,p*w*w,p];}
+const csiTable=[[10,171.1,162.4],[15,58.15,54.86],[20,26.86,24.96],[30,9.045,8.071],[33.1694,6.923,6.088],[33.1694,21.22,9.086],[34.5483,26.87,8.529],[35.9846,17.19,7.990],[35.9846,30.27,10.59],[40,22.97,9.395],[50,12.87,6.596],[60,7.921,4.586],[80,3.677,2.399],[100,2.035,1.391],[150,.729,.4951]];
+function csiCoeffs(e){let i=0;while(i<csiTable.length-1&&e>=csiTable[i+1][0])i++;let a=csiTable[i],b=csiTable[Math.min(i+1,csiTable.length-1)],t=b[0]===a[0]?0:Math.max(0,Math.min(1,Math.log(e/a[0])/Math.log(b[0]/a[0])));return [a[1]*(b[1]/a[1])**t,a[2]*(b[2]/a[2])**t];}
+function detectorResponse(j,e,cos){if(j.fpdMaterial==="se")return seResponse(e,cos,j.seThickness);if(j.fpdMaterial!=="csi")return [e,e*e,1];let [mu,en]=csiCoeffs(e),p=-Math.expm1(-mu*j.csiDensity*j.csiThickness/10000/Math.max(cos,1e-12)),w=e*en/mu;return [p*w,p*w*w,p];}
