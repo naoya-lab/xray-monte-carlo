@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=p=>readFileSync(resolve(root,p),'utf8');
+const order=["physics","detector-response","primary","image-metrics","simulation-ui","phantom-ui","roi-ui","settings","fpd-ui","update","machine-data"];
+const js=order.map(n=>read('src/js/'+n+'.js')).join('\n');
+new Function(js);
+const html=read('src/page.html').replace('<!-- CSS -->',()=>read('src/styles.css')).replace('<!-- JS -->',()=>js);
+if(process.argv.includes('--check')){if(html!==read('index.html'))throw Error('index.html is stale; run node scripts/build.mjs');console.log('Build matches index.html');}else writeFileSync(resolve(root,'index.html'),html);
